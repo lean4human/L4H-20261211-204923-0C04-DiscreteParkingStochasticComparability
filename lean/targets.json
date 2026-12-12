@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For a finite simple graph $G$, let $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ be the terminal occupied-vertex counts in the sequential and static models. Write $F_G^{\\mathrm{seq}}(k)=\\Pr(N_G^{\\mathrm{seq}}\\le k)$ and $F_G^{\\mathrm{stat}}(k)=\\Pr(N_G^{\\mathrm{stat}}\\le k)$ for their cumulative distribution functions.\n\nAre the two counts comparable in first-order stochastic order on every finite simple graph $G$? For each graph, does at least one of the following two inequalities hold at every nonnegative integer cutoff?\n\n$$\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{seq}}(k)\\le F_G^{\\mathrm{stat}}(k)\\bigr)\n\\quad\\lor\\quad\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{stat}}(k)\\le F_G^{\\mathrm{seq}}(k)\\bigr).\n$$",
@@ -33,8 +33,8 @@
         "locator": "Section Two, subsection two, second guiding question, page four.",
         "path": "README.md",
         "prior_credit": "The three authors posed the question and answered it in the same paper. Section Five, subsection three, gives a connected graph on eight vertices whose cumulative distribution functions cross, as recorded in Figure Five and Table Two.",
-        "revision": "89fa8deae1b019befd593615345c349e51cd08f3",
-        "sha256": "b3837abd84c88ee6dd974aa7cca9d83dffbd72d46cf43d3c4e08433a754f1d34"
+        "revision": "87709bb713a9acc6006a1d1fa26807a0921e96d0",
+        "sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba"
       },
       "state": "preparing",
       "target_digest": "3723bc9588e8be22d9740d7bd308f9320ae6bd3a0bc8b6af07e328f36c3b0e22"
