@@ -24,6 +24,30 @@
           "value": "本题考察允许占优方向随图变化时，两种占据数分布是否总能比较。原作者的反例表明，两种弱随机占优关系可以在同一张图上同时失效。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty available set has no remaining selections, so its lower tail is always one. The empty graph has the empty set as its sole maximal independent set. On a nonempty graph both lower tails at zero are zero, and at or above the vertex count both are one. Equal distributions satisfy both weak directions.",
+        "correspondence": {
+          "conclusion": "On each graph, either the sequential lower tail is at most the static lower tail for every natural cutoff, or the static lower tail is at most the sequential lower tail for every natural cutoff.",
+          "correspondence": "The graph binder is outside the disjunction and each weak inequality has its own universal cutoff binder. This is the graphwise comparison from Definition Two dot One applied in both directions.",
+          "definitions": "Uniform sequential choice is implemented by averaging over available vertices after closed-neighborhood deletion. The static law counts the inclusion-maximal independent sets of size at most the cutoff and divides by the number of all such sets.",
+          "hypotheses": "The graph is finite and simple. Decidable equality and adjacency support the finite enumeration. The comparison allows disconnected graphs and has no bound on vertex degrees.",
+          "reviewer": "site-review-Gw1XD9AKbmMIdIovrqGvyLKPkw7_N2tX8cfhMmKk9lY",
+          "scope": "The first guiding question fixes sequential dominance on every graph. Conjecture Five dot Two fixes the same direction on graphs of maximum degree at most three. The second guiding question allows either direction on each finite simple graph and is answered by the crossing in Figure Five and Table Two.",
+          "source_statement": "Section Two, subsection two, asks as its second guiding question whether the occupancy models are first-order stochastically comparable on every graph. Subsection three of Section Five explicitly restates and answers that question."
+        },
+        "dependencies": "The target uses finite sets, simple graphs and inclusion-maximal independent sets from Mathlib and defines the two lower tails locally. The correspondence uses the source models, cumulative distribution formulas and weak stochastic order in Section Two.",
+        "domains": "The target ranges over finite vertex types, simple graphs on those vertices, natural-number cutoffs and rational probabilities. Every finite simple graph has such a presentation with decidable vertex equality and adjacency.",
+        "evidence": {
+          "audit_sha256": "c60a0cccd250fc4fb89808e086f38ac081ab4b384fe97a4545afc01a10c116ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d1d53b8db93d3f8bbc120deb487c28bccd4c2d07e849a8bebf04d5a1a58ffea"
+        },
+        "nonvacuity": "The sequential model divides by the current number of choices only for a nonempty available set. Every finite graph admits a maximal independent set by extending the empty independent set inside the finite family of independent sets. The source provides a connected graph with opposite strict comparisons at two natural cutoffs.",
+        "preparer": "site-publication-87709bb713a9acc6006a1d1fa26807a0921e96d0",
+        "reviewer": "site-review-Gw1XD9AKbmMIdIovrqGvyLKPkw7_N2tX8cfhMmKk9lY",
+        "source_sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba",
+        "target_digest": "3723bc9588e8be22d9740d7bd308f9320ae6bd3a0bc8b6af07e328f36c3b0e22"
+      },
       "source": {
         "authors": [
           "Robinson Higuita-Diaz",
@@ -36,7 +60,7 @@
         "revision": "87709bb713a9acc6006a1d1fa26807a0921e96d0",
         "sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3723bc9588e8be22d9740d7bd308f9320ae6bd3a0bc8b6af07e328f36c3b0e22"
     }
   }
