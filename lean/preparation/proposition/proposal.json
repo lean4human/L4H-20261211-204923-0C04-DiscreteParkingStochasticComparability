@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ be the terminal occupied-vertex counts in the sequential and static models.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the sequential model, start with all vertices available. At each step choose one of the available vertices uniformly at random, occupy it, and remove it and all its neighbors from the available set. Stop when the available set is empty.",
+      "id": "sequential-model",
+      "lean_fragment": "    let availableAfter (available : Finset V) (chosen : V) : Finset V :=\n      available.filter (fun vertex => ¬ (chosen = vertex ∨ G.Adj chosen vertex))\n    let sequentialCdf : Nat → Finset V → ℚ :=\n      Nat.rec (motive := fun _ => Finset V → ℚ)\n        (fun available => if available = ∅ then 1 else 0)\n        (fun _ previous available =>\n          if available = ∅ then 1\n          else (available.sum fun chosen => previous (availableAfter available chosen)) /\n            (available.card : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the static model, choose uniformly among all inclusion-maximal independent sets of $G$ and take the size of the chosen set.",
+      "id": "static-model",
+      "lean_fragment": "    let jammed : Finset (Finset V) := by\n      classical\n      exact (Finset.univ : Finset V).powerset.filter\n        (fun occupied => Maximal G.IsIndepSet (occupied : Set V))\n    let staticCdf (k : Nat) : ℚ :=\n      ((jammed.filter fun occupied => occupied.card ≤ k).card : ℚ) / (jammed.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, let $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ be the terminal occupied-vertex counts in the sequential and static models. Write $F_G^{\\mathrm{seq}}(k)=\\Pr(N_G^{\\mathrm{seq}}\\le k)$ and $F_G^{\\mathrm{stat}}(k)=\\Pr(N_G^{\\mathrm{stat}}\\le k)$ for their cumulative distribution functions.",
+      "id": "lower-tail-distributions",
+      "lean_fragment": "    let sequentialCdf : Nat → Finset V → ℚ :=\n      Nat.rec (motive := fun _ => Finset V → ℚ)\n        (fun available => if available = ∅ then 1 else 0)\n        (fun _ previous available =>\n          if available = ∅ then 1\n          else (available.sum fun chosen => previous (availableAfter available chosen)) /\n            (available.card : ℚ))\n    let jammed : Finset (Finset V) := by\n      classical\n      exact (Finset.univ : Finset V).powerset.filter\n        (fun occupied => Maximal G.IsIndepSet (occupied : Set V))\n    let staticCdf (k : Nat) : ℚ :=\n      ((jammed.filter fun occupied => occupied.card ≤ k).card : ℚ) / (jammed.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stochastic order is weak, so identical distributions satisfy both directions.",
+      "id": "weak-order",
+      "lean_fragment": "    (∀ k : Nat, sequentialCdf k Finset.univ ≤ staticCdf k) ∨\n      (∀ k : Nat, staticCdf k ≤ sequentialCdf k Finset.univ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are the two counts comparable in first-order stochastic order on every finite simple graph $G$? For each graph, does at least one of the following two inequalities hold at every nonnegative integer cutoff?\n\n$$\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{seq}}(k)\\le F_G^{\\mathrm{stat}}(k)\\bigr)\n\\quad\\lor\\quad\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{stat}}(k)\\le F_G^{\\mathrm{seq}}(k)\\bigr).\n$$",
+      "id": "comparability",
+      "lean_fragment": "    (∀ k : Nat, sequentialCdf k Finset.univ ≤ staticCdf k) ∨\n      (∀ k : Nat, staticCdf k ≤ sequentialCdf k Finset.univ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-87709bb713a9acc6006a1d1fa26807a0921e96d0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the lower tails of both terminal counts exactly. On each finite simple graph it asks for one weak stochastic dominance direction to hold at every nonnegative integer cutoff.",
+      "credit": "Robinson Higuita-Diaz, Lykos López and Alejandro Roldán-Correa posed the second guiding question and answered it in the same paper. Their connected graph on eight vertices yields opposite strict lower-tail comparisons at cutoffs two and three.",
+      "motivation": "Both parking models end in maximal independent sets and can assign different probabilities to the same set. The question asks whether one terminal occupancy count stochastically dominates the other on every finite simple graph when the direction may vary with the graph.",
+      "statement": "For a finite simple graph $G$, let $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ be the terminal occupied-vertex counts in the sequential and static models. Write $F_G^{\\mathrm{seq}}(k)=\\Pr(N_G^{\\mathrm{seq}}\\le k)$ and $F_G^{\\mathrm{stat}}(k)=\\Pr(N_G^{\\mathrm{stat}}\\le k)$ for their cumulative distribution functions.\n\nAre the two counts comparable in first-order stochastic order on every finite simple graph $G$? For each graph, does at least one of the following two inequalities hold at every nonnegative integer cutoff?\n\n$$\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{seq}}(k)\\le F_G^{\\mathrm{stat}}(k)\\bigr)\n\\quad\\lor\\quad\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{stat}}(k)\\le F_G^{\\mathrm{seq}}(k)\\bigr).\n$$",
+      "title": "First-order stochastic comparability in discrete parking"
+    },
+    "zh": {
+      "contribution": "Lean 目标精确表示两种终止占据数的下尾概率。它要求每张有限简单图都有一个弱随机占优方向对所有非负整数阈值成立。",
+      "credit": "Robinson Higuita-Diaz、Lykos López 和 Alejandro Roldán-Correa 提出第二个引导问题，并在同版论文中给出否定答案。他们的八顶点连通图在阈值二和阈值三产生方向相反的严格下尾比较。",
+      "motivation": "两种离散停车模型都以极大独立集为终止配置，但赋予同一配置的概率可能不同。占优方向可以随图变化，原问考察每张有限简单图上的两种终止占据数是否仍然一阶随机可比。",
+      "statement": "对有限简单图 $G$，记顺序模型和静态模型的终止占据顶点数分别为 $N_G^{\\mathrm{seq}}$ 和 $N_G^{\\mathrm{stat}}$。其累积分布函数分别为 $F_G^{\\mathrm{seq}}(k)=\\Pr(N_G^{\\mathrm{seq}}\\le k)$ 和 $F_G^{\\mathrm{stat}}(k)=\\Pr(N_G^{\\mathrm{stat}}\\le k)$。\n\n对每个有限简单图 $G$，这两个占据数是否一阶随机可比？也就是说，对每张图，下列两个方向是否至少有一个对所有非负整数阈值成立？\n\n$$\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{seq}}(k)\\le F_G^{\\mathrm{stat}}(k)\\bigr)\n\\quad\\lor\\quad\n\\bigl(\\forall k\\in\\mathbb{Z}_{\\ge 0}\\quad F_G^{\\mathrm{stat}}(k)\\le F_G^{\\mathrm{seq}}(k)\\bigr).\n$$",
+      "title": "离散停车的占据数是否一阶随机可比"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204923-0C04-DiscreteParkingStochasticComparability",
+  "review_scope": {
+    "boundary_cases": "An empty available set has no remaining selections, so its lower tail is always one. The empty graph has the empty set as its sole maximal independent set. On a nonempty graph both lower tails at zero are zero, and at or above the vertex count both are one. Equal distributions satisfy both weak directions.",
+    "correspondence": {
+      "conclusion": "On each graph, either the sequential lower tail is at most the static lower tail for every natural cutoff, or the static lower tail is at most the sequential lower tail for every natural cutoff.",
+      "correspondence": "The graph binder is outside the disjunction and each weak inequality has its own universal cutoff binder. This is the graphwise comparison from Definition Two dot One applied in both directions.",
+      "definitions": "Uniform sequential choice is implemented by averaging over available vertices after closed-neighborhood deletion. The static law counts the inclusion-maximal independent sets of size at most the cutoff and divides by the number of all such sets.",
+      "hypotheses": "The graph is finite and simple. Decidable equality and adjacency support the finite enumeration. The comparison allows disconnected graphs and has no bound on vertex degrees.",
+      "reviewer": "site-review-Gw1XD9AKbmMIdIovrqGvyLKPkw7_N2tX8cfhMmKk9lY",
+      "scope": "The first guiding question fixes sequential dominance on every graph. Conjecture Five dot Two fixes the same direction on graphs of maximum degree at most three. The second guiding question allows either direction on each finite simple graph and is answered by the crossing in Figure Five and Table Two.",
+      "source_statement": "Section Two, subsection two, asks as its second guiding question whether the occupancy models are first-order stochastically comparable on every graph. Subsection three of Section Five explicitly restates and answers that question."
+    },
+    "dependencies": "The target uses finite sets, simple graphs and inclusion-maximal independent sets from Mathlib and defines the two lower tails locally. The correspondence uses the source models, cumulative distribution formulas and weak stochastic order in Section Two.",
+    "domains": "The target ranges over finite vertex types, simple graphs on those vertices, natural-number cutoffs and rational probabilities. Every finite simple graph has such a presentation with decidable vertex equality and adjacency.",
+    "nonvacuity": "The sequential model divides by the current number of choices only for a nonempty available set. Every finite graph admits a maximal independent set by extending the empty independent set inside the finite family of independent sets. The source provides a connected graph with opposite strict comparisons at two natural cutoffs.",
+    "preparer": "site-publication-87709bb713a9acc6006a1d1fa26807a0921e96d0",
+    "reviewer": "site-review-Gw1XD9AKbmMIdIovrqGvyLKPkw7_N2tX8cfhMmKk9lY",
+    "source_sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba",
+    "target_digest": "3723bc9588e8be22d9740d7bd308f9320ae6bd3a0bc8b6af07e328f36c3b0e22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robinson Higuita-Diaz",
+      "Lykos López",
+      "Alejandro Roldán-Correa"
+    ],
+    "locator": "Section Two, subsection two, second guiding question, page four.",
+    "path": "README.md",
+    "prior_credit": "The three authors posed the question and answered it in the same paper. Section Five, subsection three, gives a connected graph on eight vertices whose cumulative distribution functions cross, as recorded in Figure Five and Table Two.",
+    "revision": "87709bb713a9acc6006a1d1fa26807a0921e96d0",
+    "sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba"
+  },
+  "source_digest": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba",
+  "sources": {
+    "README.md": {
+      "sha256": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    let availableAfter (available : Finset V) (chosen : V) : Finset V :=\n      available.filter (fun vertex => ¬ (chosen = vertex ∨ G.Adj chosen vertex))\n    let sequentialCdf : Nat → Finset V → ℚ :=\n      Nat.rec (motive := fun _ => Finset V → ℚ)\n        (fun available => if available = ∅ then 1 else 0)\n        (fun _ previous available =>\n          if available = ∅ then 1\n          else (available.sum fun chosen => previous (availableAfter available chosen)) /\n            (available.card : ℚ))\n    let jammed : Finset (Finset V) := by\n      classical\n      exact (Finset.univ : Finset V).powerset.filter\n        (fun occupied => Maximal G.IsIndepSet (occupied : Set V))\n    let staticCdf (k : Nat) : ℚ :=\n      ((jammed.filter fun occupied => occupied.card ≤ k).card : ℚ) / (jammed.card : ℚ)\n    (∀ k : Nat, sequentialCdf k Finset.univ ≤ staticCdf k) ∨\n      (∀ k : Nat, staticCdf k ≤ sequentialCdf k Finset.univ)\n",
+    "state": "preparing",
+    "target_digest": "3723bc9588e8be22d9740d7bd308f9320ae6bd3a0bc8b6af07e328f36c3b0e22"
+  },
+  "target_id": "proposition"
+}

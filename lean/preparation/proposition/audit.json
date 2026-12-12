@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Disconnected graphs and the empty graph are admitted by the same graph binder. The empty graph has a well-defined terminal count of zero.",
+      "clause": "graph-domain",
+      "conclusion": "The two terminal occupancy distributions are compared for each fixed graph in the universal domain.",
+      "definitions": "The finite vertex type and its universal finset give the full vertex set of the simple graph.",
+      "dependencies": "Mathlib supplies Fintype and SimpleGraph. Finiteness gives decidable presentations of vertex equality and adjacency.",
+      "hypotheses": "Finiteness and simple adjacency match Section Two. Decidable equality and adjacency permit the finset operations for each finite graph.",
+      "nonvacuity": "Finite graphs abound in this domain, including the connected eight-vertex graph of Figure Five.",
+      "quantifiers": "The vertex type and simple graph are universally bound before either order direction or cutoff is considered.",
+      "scope_and_credit": "The graph domain comes from the three paper authors in Section Two, subsection one. The degree restriction is confined to their separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no available vertex the additional count is zero. At zero cutoff a nonempty available set has lower tail zero.",
+      "clause": "sequential-model",
+      "conclusion": "One occupied vertex is counted at each step, so a positive cutoff uses the lower tail with one fewer remaining selection allowed after that step.",
+      "definitions": "The filter deletes the chosen vertex and every neighbor among the available vertices. The sum divided by the available cardinality conditions on the next uniform choice.",
+      "dependencies": "The sequential lower tail uses natural-number recursion, finite sums and exact rational division. Conditioning on choices expresses the order products in the paper.",
+      "hypotheses": "At each continuing step the available set is nonempty and the choices have equal conditional probabilities.",
+      "nonvacuity": "A nonempty set has a positive averaging denominator and the chosen vertex is deleted, so the process terminates on the finite graph.",
+      "quantifiers": "Recursion applies to every natural cutoff and every available set, beginning with all vertices in the graph for the target comparison.",
+      "scope_and_credit": "Section Two, subsection one, defines sequential parking with uniform successive choice. Its terminal count is the sequential variable in the second guiding question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the empty independent set is the one jammed configuration, so it contributes to the numerator for every natural cutoff.",
+      "clause": "static-model",
+      "conclusion": "The numerator counts the qualifying jammed sets and the denominator counts all jammed sets, yielding the static lower-tail probability.",
+      "definitions": "The powerset generates all occupied subsets and the maximality predicate retains exactly the jammed configurations. The ratio implements uniform choice within that family.",
+      "dependencies": "The exact rational ratio uses Mathlib powersets, finset cardinality and the inclusion order on vertex sets.",
+      "hypotheses": "Each retained set is independent and maximal under inclusion. The cutoff filter uses occupied cardinality at most the cutoff.",
+      "nonvacuity": "In a finite graph, a largest independent set exists because the empty set is independent. Any such set is inclusion-maximal, so the denominator is positive.",
+      "quantifiers": "The static lower tail counts every inclusion-maximal independent set in the fixed finite graph, with a size test for each natural cutoff.",
+      "scope_and_credit": "The static model and its lower tail are given by the original authors in Section Two, subsection one, equations one and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite count is always at most the original number of vertices, so for a cutoff at least that large both lower tails equal one.",
+      "clause": "lower-tail-distributions",
+      "conclusion": "The two formulas in the manuscript give lower tails with an inclusive cutoff, as in the two Lean definitions and the comparison.",
+      "definitions": "The sequential recurrence computes the probability of completing within the cutoff. The static count ratio computes the probability of a chosen set having size at most that cutoff.",
+      "dependencies": "The sequential recursion and static enumeration return exact rational probabilities, with no approximation premise in either formula.",
+      "hypotheses": "The sequential comparison starts with all vertices available. Both models count the total number of occupied vertices in a terminal configuration.",
+      "nonvacuity": "On the example in Table Two the lower tails are actual nontrivial probabilities at cutoffs two and three and the strict comparisons differ by cutoff.",
+      "quantifiers": "Each cumulative distribution is evaluated at the same arbitrary natural cutoff for the same fixed graph.",
+      "scope_and_credit": "Equations three and four on page four describe the two lower tails for the occupancy counts defined on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal distributions are admitted by the weak inequalities. Their agreement at the zero and large cutoffs does not settle intermediate comparisons.",
+      "clause": "weak-order",
+      "conclusion": "Equality at every cutoff makes both order inequalities true. Either order inequality suffices for comparability.",
+      "definitions": "A weak dominance direction is represented by a weak lower-tail inequality. Sequential dominance places the sequential lower tail on the smaller side.",
+      "dependencies": "The two Lean inequalities compare rational lower tails in their usual order, agreeing with comparisons of the exact probabilities.",
+      "hypotheses": "Both comparisons use inclusive lower tails of the occupancy counts without a strictness condition or a distinctness assumption for the distributions.",
+      "nonvacuity": "The example on eight vertices has opposing strict inequalities at two cutoffs, so weak order imposes a substantive constraint.",
+      "quantifiers": "For each graph, each possible comparison has a separate universal quantifier over the natural cutoffs.",
+      "scope_and_credit": "Definition Two dot One by the original authors gives both weak stochastic dominance directions and explicitly includes equality in both.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal laws satisfy the disjunction. One strict comparison at one cutoff eliminates one direction while a crossing eliminates both.",
+      "clause": "comparability",
+      "conclusion": "The target is the affirmative universal comparability proposition posed by the authors. To refute it, a single graph must violate both universal directions.",
+      "definitions": "The first disjunct expresses sequential dominance and the second static dominance through their exact lower tails.",
+      "dependencies": "The final Lean expression uses only the local exact lower-tail definitions, rational order and the two cutoff quantifiers.",
+      "hypotheses": "The direction is allowed to depend on the fixed graph. Within that graph the chosen direction must hold at every nonnegative integer cutoff.",
+      "nonvacuity": "Figure Five and Table Two give one graph where the sequential lower tail is larger at two and smaller at three, refuting both directions on that graph.",
+      "quantifiers": "The universal graph quantifier is followed by a disjunction of two propositions, each separately universal over natural cutoffs.",
+      "scope_and_credit": "The second guiding question and its answer belong to the three authors of the fixed paper. The first guiding question and the subcubic conjecture each ask for a fixed direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d1d53b8db93d3f8bbc120deb487c28bccd4c2d07e849a8bebf04d5a1a58ffea",
+  "repository": "lean4human/L4H-20261211-204923-0C04-DiscreteParkingStochasticComparability",
+  "reviewer_operation": "site-review-Gw1XD9AKbmMIdIovrqGvyLKPkw7_N2tX8cfhMmKk9lY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors state the second guiding question on page four and restate it explicitly on page seventeen. The clauses cover the finite simple graph domain, both sampling rules, both inclusive lower tails, and the graphwise disjunction of weak global-in-cutoff comparisons in Definition Two dot One. The questions about a fixed direction and about componentwise inheritance have distinct scopes. The connected counterexample in Figure Five supplies both strict lower-tail comparisons in Table Two and answers the exact registered question.",
+  "source_digest": "6e70a0744dbaa480dc0693eb37692a35fc9e9234fffa723530cce85b905f92ba",
+  "target_id": "proposition"
+}
