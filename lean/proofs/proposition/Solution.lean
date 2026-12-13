@@ -82,16 +82,16 @@ private theorem parkingStaticTarget_eq (k : Nat) :
   simp only [parkingStaticTarget, parkingStatic, ← parkingJammed_eq]
 
 private theorem parkingSeqTwo : parkingSeq 2 Finset.univ = 3 / 20 := by
-  native_decide
+  decide +kernel
 
 private theorem parkingSeqThree : parkingSeq 3 Finset.univ = 5 / 12 := by
-  native_decide
+  decide +kernel
 
 private theorem parkingStaticTwo : parkingStatic 2 = 1 / 9 := by
-  native_decide
+  decide +kernel
 
 private theorem parkingStaticThree : parkingStatic 3 = 5 / 9 := by
-  native_decide
+  decide +kernel
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
